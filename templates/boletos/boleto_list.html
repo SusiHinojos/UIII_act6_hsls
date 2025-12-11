@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Boletos Vendidos</h4>
+        <a href="{% url 'boleto_create' %}" class="btn btn-light btn-sm">Vender Nuevo Boleto</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>ID Boleto</th>
+                        <th>Tipo</th>
+                        <th>Precio</th>
+                        <th>Fecha Compra</th>
+                        <th>Método Pago</th>
+                        <th>Cliente (FK)</th>
+                        <th>Atracción (FK)</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for boleto in boletos %}
+                    <tr>
+                        <td>{{ boleto.id }}</td>
+                        <td><span class="badge bg-primary">{{ boleto.tipo }}</span></td>
+                        <td>${{ boleto.precio }}</td>
+                        <td>{{ boleto.fecha_compra|date:"d/m/Y" }}</td>
+                        <td>{{ boleto.metodo_pago }}</td>
+                        <td>{{ boleto.cliente }}</td>
+                        <td>{{ boleto.juego }}</td>
+                        <td>
+                            <a href="{% url 'boleto_update' boleto.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                            <a href="{% url 'boleto_delete' boleto.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

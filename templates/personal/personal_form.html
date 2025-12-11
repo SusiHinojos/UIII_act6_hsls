@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header card-header-custom">
+                <h4 class="mb-0">{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} Empleado</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre</label>
+                            {{ form.nombre }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellido</label>
+                            {{ form.apellido }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Puesto</label>
+                        {{ form.puesto }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        {{ form.telefono }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Salario</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            {{ form.salario }}
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary-custom btn-lg">Guardar Empleado</button>
+                        <a href="{% url 'personal_list' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

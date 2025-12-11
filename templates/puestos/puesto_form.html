@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header card-header-custom">
+                <h4 class="mb-0">{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} Puesto / Tienda</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Nombre del Local</label>
+                        {{ form.nombre }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Ubicación</label>
+                        {{ form.ubicacion }}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Horario</label>
+                            {{ form.horario }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tipo</label>
+                            {{ form.tipo }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Empleado Encargado (FK)</label>
+                        {{ form.encargado }}
+                        <div class="form-text">Selecciona al empleado responsable de este puesto.</div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary-custom btn-lg">Guardar Puesto</button>
+                        <a href="{% url 'puesto_list' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

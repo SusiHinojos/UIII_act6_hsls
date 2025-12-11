@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-4 fw-bold text-primary-custom">Bienvenido al Sistema de Gestión de la Feria</h1>
+        <p class="col-md-10 mx-auto fs-5 text-muted">
+            Administra fácilmente los clientes, el personal, las atracciones mecánicas, los puestos de comida y la venta de boletos en un solo lugar.
+        </p>
+        
+        <img src="{% static 'images/feria-portada.jpg' %}" class="img-fluid rounded shadow-lg mt-4 mb-5" alt="Imagen de portada de la feria" style="max-height: 500px; width: auto;">
+
+        <div>
+             <a class="btn btn-primary-custom btn-lg px-5" href="{% url 'juego_list' %}" role="button">Ver Atracciones</a>
+             <a class="btn btn-outline-secondary btn-lg px-5 ms-3" href="{% url 'boleto_create' %}" role="button">Vender Boleto</a>
+        </div>
+    </div>
+</div>
+
+<div class="row align-items-md-stretch">
+    <div class="col-md-6">
+        <div class="h-100 p-5 text-white bg-dark rounded-3 shadow-sm">
+            <h2>Acceso Rápido al Personal</h2>
+            <p>Gestiona a los empleados y encargados de las diferentes áreas de la feria.</p>
+            <a href="{% url 'personal_list' %}" class="btn btn-outline-light" type="button">Ir al Personal</a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="h-100 p-5 bg-light border rounded-3 shadow-sm">
+            <h2>Gestión de Puestos</h2>
+            <p>Administra los locales, restaurantes y tiendas disponibles en el recinto.</p>
+            <a href="{% url 'puesto_list' %}" class="btn btn-outline-secondary" type="button">Ir a Puestos</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

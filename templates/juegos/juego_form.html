@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header card-header-custom">
+                <h4 class="mb-0">{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} Juego Mecánico (Atracción)</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Nombre del Juego</label>
+                        {{ form.nombre }}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tipo</label>
+                            {{ form.tipo }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Estado</label>
+                            {{ form.estado }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Capacidad (Personas)</label>
+                            {{ form.capacidad }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Altura Mínima (metros)</label>
+                            {{ form.altura_min }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Empleado Encargado</label>
+                        {{ form.encargado }}
+                        <div class="form-text">Selecciona al empleado responsable de esta atracción.</div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary-custom btn-lg">Guardar Juego</button>
+                        <a href="{% url 'juego_list' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

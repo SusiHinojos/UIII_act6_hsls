@@ -1,0 +1,47 @@
+/* static/css/estilos.css */
+:root {
+    --primary-color: #008080; /* Teal para el color principal */
+    --secondary-color: #2F4F4F; /* Dark Slate Gray para secundarios */
+    --bg-light: #f0f8ff; /* Alice Blue para fondos claros */
+    --text-dark: #333;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-custom {
+    background-color: var(--secondary-color);
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+    color: #fff;
+    font-weight: 500;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #a8e6cf;
+}
+
+.btn-primary-custom {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary-custom:hover {
+    background-color: #006666;
+    color: white;
+}
+
+.card-header-custom {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.table-custom thead {
+    background-color: var(--primary-color);
+    color: white;
+}
